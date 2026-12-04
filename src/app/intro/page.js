@@ -10,27 +10,22 @@ export default function IntroPage() {
   const [liked, setLiked] = useState(false);
 
   useEffect(() => {
-    const origBg = document.body.style.backgroundColor;
-    const origColor = document.body.style.color;
-    if (light) {
-      document.body.style.backgroundColor = '#ffffff';
-      document.body.style.color = '#111111';
-    } else {
-      document.body.style.backgroundColor = '#111111';
-      document.body.style.color = '#eeeeee';
-    }
+    const prevBg = document.body.style.backgroundColor;
+    const prevColor = document.body.style.color;
+    document.body.style.backgroundColor = light ? '#ffffff' : '#111111';
+    document.body.style.color = light ? '#111111' : '#eeeeee';
     return () => {
-      document.body.style.backgroundColor = origBg;
-      document.body.style.color = origColor;
+      document.body.style.backgroundColor = prevBg;
+      document.body.style.color = prevColor;
     };
   }, [light]);
 
-  function handleLike() {
+  function toggleLike() {
     if (!liked) {
-      setLikes(prev => prev + 1);
+      setLikes(likes + 1);
       setLiked(true);
     } else {
-      setLikes(prev => prev - 1);
+      setLikes(likes - 1);
       setLiked(false);
     }
   }
@@ -86,11 +81,10 @@ export default function IntroPage() {
         <main>
           <blockquote className="goal">
             <strong>THE GOAL:</strong> Build any small website or social feed,
-            publish it online, and share your live link before jumping into
-            Part 2.
+            publish it online, and your club earns 15 to 50 coins on the Hack
+            Club platform.
           </blockquote>
 
-          {/* DEMO */}
           <section id="demo">
             <h2>1. See what HTML &amp; CSS looks like</h2>
             <p>
@@ -111,10 +105,10 @@ export default function IntroPage() {
               </p>
               <button
                 type="button"
-                onClick={handleLike}
+                onClick={toggleLike}
                 className={liked ? 'btn-red' : ''}
               >
-                {liked ? 'liked' : 'like'} ({likes})
+                {liked ? 'liked!' : 'like'} ({likes})
               </button>
               <span className="muted"> &lt;-- powered by JS</span>
             </div>
@@ -151,7 +145,6 @@ export default function IntroPage() {
 
           <hr />
 
-          {/* PDF */}
           <section id="pdf-guide">
             <h2>2. The 8-Page Starter PDF</h2>
             <p>
@@ -184,7 +177,6 @@ export default function IntroPage() {
 
           <hr />
 
-          {/* 3 FILES */}
           <section id="basics">
             <h2>3. Every website is just 3 text files</h2>
             <p>
@@ -227,7 +219,6 @@ btn.onclick = () => {
 
           <hr />
 
-          {/* IDEAS */}
           <section id="ideas">
             <h2>4. Ideas for what to build</h2>
             <p>Make something weird, fun, or personal to you:</p>
@@ -255,7 +246,6 @@ btn.onclick = () => {
 
           <hr />
 
-          {/* STEPS */}
           <section id="steps">
             <h2>5. How to ship your site</h2>
             <ol>
@@ -295,7 +285,7 @@ btn.onclick = () => {
 
           <hr />
 
-          {/* LEVEL UP */}
+
           <section>
             <h2>Finished your basic site?</h2>
             <p>
