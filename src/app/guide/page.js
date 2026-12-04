@@ -66,8 +66,7 @@ export default function GuidePage() {
                 1. what HTML, CSS, and JS do (no jargon)<br />
                 2. 2-minute setup with VS Code<br />
                 3. building your first website or feed<br />
-                4. deploying live on Netlify Drop<br />
-                5. getting your $5–$10 Hack Club grant
+                4. deploying live on Netlify Drop
               </div>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: 'auto' }}>
                 <Link

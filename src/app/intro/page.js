@@ -86,8 +86,8 @@ export default function IntroPage() {
         <main>
           <blockquote className="goal">
             <strong>THE GOAL:</strong> Build any small website or social feed,
-            publish it online, and Hack Club sends you a $5 to $10 grant to buy
-            whatever you want.
+            publish it online, and share your live link before jumping into
+            Part 2.
           </blockquote>
 
           {/* DEMO */}
@@ -257,7 +257,7 @@ btn.onclick = () => {
 
           {/* STEPS */}
           <section id="steps">
-            <h2>5. How to ship &amp; get your grant</h2>
+            <h2>5. How to ship your site</h2>
             <ol>
               <li>
                 <strong>Make a folder on your desktop.</strong> Name it{' '}
@@ -287,8 +287,8 @@ btn.onclick = () => {
                 >
                   app.netlify.com/drop
                 </a>{' '}
-                to get a live URL in 10 seconds. Submit your link to get a
-                $5–$10 grant from Hack Club.
+                to get a live URL in 10 seconds. Once it is online, you are ready
+                for Part 2.
               </li>
             </ol>
           </section>
