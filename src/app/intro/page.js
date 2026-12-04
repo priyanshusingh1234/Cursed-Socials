@@ -4,10 +4,30 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import './intro.css';
 
-export default function IntroPage() {
+const starterPosts = [
+  {
+    id: 1,
+    author: '@priyanshu',
+    time: 'just now',
+    text: 'Built my Part 1 social feed using plain HTML, CSS, and 15 lines of JavaScript. No frameworks needed.',
+    likes: 4,
+    liked: false
+  },
+  {
+    id: 2,
+    author: '@alex',
+    time: '12 mins ago',
+    text: 'Tip: Use Flexbox for the top navbar and CSS Grid for your photo gallery. Check the main handbook if you get stuck!',
+    likes: 9,
+    liked: false
+  }
+];
+
+export default function PartOneDemoPage() {
   const [light, setLight] = useState(true);
-  const [likes, setLikes] = useState(1);
-  const [liked, setLiked] = useState(false);
+  const [posts, setPosts] = useState(starterPosts);
+  const [newPostText, setNewPostText] = useState('');
+  const [statusMsg, setStatusMsg] = useState('');
 
   useEffect(() => {
     const prevBg = document.body.style.backgroundColor;
@@ -20,18 +40,55 @@ export default function IntroPage() {
     };
   }, [light]);
 
-  function toggleLike() {
-    if (!liked) {
-      setLikes(likes + 1);
-      setLiked(true);
-    } else {
-      setLikes(likes - 1);
-      setLiked(false);
-    }
+  function toggleLike(id) {
+    setPosts(prev =>
+      prev.map(p => {
+        if (p.id !== id) return p;
+        return {
+          ...p,
+          liked: !p.liked,
+          likes: p.liked ? p.likes - 1 : p.likes + 1
+        };
+      })
+    );
+  }
+
+  function handleCreatePost(e) {
+    e.preventDefault();
+    const trimmed = newPostText.trim();
+    if (!trimmed) return;
+    setPosts(prev => [
+      {
+        id: Date.now(),
+        author: '@you',
+        time: 'just now',
+        text: trimmed,
+        likes: 0,
+        liked: false
+      },
+      ...prev
+    ]);
+    setNewPostText('');
+    setStatusMsg('Posted! This is how your Part 1 feed works before Part 2.');
   }
 
   return (
     <div className={`site ${light ? 'light' : 'dark'}`}>
+      <div className="demo-banner">
+        <div className="wrap demo-banner-inner">
+          <span>
+            <strong>PART 1 DEMO:</strong> This is an example of the clean, basic
+            website you build after the tutorial.
+          </span>
+          <div className="demo-banner-links">
+            <Link href="/">← Back to Handbook</Link>
+            <Link href="/part-2" className="accent">
+              See Part 2 (Cursed Version) →
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div className="wrap">
         <header className="header">
           <div className="topbar">
@@ -45,7 +102,7 @@ export default function IntroPage() {
                 <img src="/assets/hackclub-icon.svg" alt="Hack Club" />
                 Hack Club
               </a>
-              <span className="muted"> — ysws (part 1 of 2)</span>
+              <span className="muted"> — part 1 example site</span>
             </div>
 
             <button
@@ -58,20 +115,17 @@ export default function IntroPage() {
 
           <h1>CURSED SOCIALS</h1>
           <p>
-            <strong>Part 1 (beginner edition):</strong> Build your first real
-            website from scratch. No frameworks, no React, no setup headaches.
-            Just HTML, CSS, and plain JavaScript.
+            A clean, working social feed built with basic HTML, CSS, and simple
+            JavaScript—no cursed features yet.
           </p>
 
           <nav className="nav">
-            <a href="#demo">preview</a> ·{' '}
-            <Link href="/">handbook (main)</Link> ·{' '}
-            <a href="#pdf-guide">starter pdf</a> ·{' '}
-            <a href="#basics">the 3 files</a> ·{' '}
-            <a href="#ideas">ideas</a> ·{' '}
-            <a href="#steps">how to ship</a> ·{' '}
+            <a href="#feed">feed</a> ·{' '}
+            <a href="#gallery">photos</a> ·{' '}
+            <a href="#files">how this is built</a> ·{' '}
+            <Link href="/">handbook</Link> ·{' '}
             <Link href="/part-2" className="accent">
-              part 2: cursed socials
+              upgrade to part 2 (cursed)
             </Link>
           </nav>
         </header>
@@ -79,224 +133,89 @@ export default function IntroPage() {
         <hr />
 
         <main>
-          <blockquote className="goal">
-            <strong>THE GOAL:</strong> Build any small website or social feed,
-            publish it online, and your club earns 15 to 50 coins on the Hack
-            Club platform.
-          </blockquote>
-
-          <section id="demo">
-            <h2>1. See what HTML &amp; CSS looks like</h2>
-            <p>
-              This little post box below is coded with basic HTML tags and a few
-              lines of CSS. Click the like button to see a tiny piece of
-              JavaScript run. You can make something like this in under 20
-              minutes:
-            </p>
-
-            <div className="demo-post">
-              <p className="post-meta">
-                <strong>@priyanshu</strong> · first website · just now
-              </p>
-              <p>
-                Hello world! I built this post using a <code>&lt;div&gt;</code>,
-                a <code>&lt;p&gt;</code>, and a <code>&lt;button&gt;</code>.
-                Click the like button below:
-              </p>
-              <button
-                type="button"
-                onClick={toggleLike}
-                className={liked ? 'btn-red' : ''}
-              >
-                {liked ? 'liked!' : 'like'} ({likes})
+          <section id="feed">
+            <h2>Live Feed Demo</h2>
+            <form onSubmit={handleCreatePost} className="post-composer">
+              <input
+                type="text"
+                placeholder="Write a normal post..."
+                value={newPostText}
+                onChange={e => setNewPostText(e.target.value)}
+                className="composer-input"
+              />
+              <button type="submit" className="btn-red">
+                Post
               </button>
-              <span className="muted"> &lt;-- powered by JS</span>
-            </div>
+            </form>
+            {statusMsg && <p className="muted">{statusMsg}</p>}
 
-            <h3>Where to start</h3>
-            <ul>
-              <li>
-                <a
-                  href="/part-1-guide.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
+            {posts.map(post => (
+              <div key={post.id} className="demo-post">
+                <p className="post-meta">
+                  <strong>{post.author}</strong> · {post.time}
+                </p>
+                <p>{post.text}</p>
+                <button
+                  type="button"
+                  onClick={() => toggleLike(post.id)}
+                  className={post.liked ? 'btn-red' : ''}
                 >
-                  <strong>Open the 8-Page Starter PDF</strong>
-                </a>{' '}
-                — Illustrated guide with the 2-min setup, box model explained
-                with bubble wrap, and quick fixes.
-              </li>
-              <li>
-                <Link href="/">
-                  <strong>3-Part Interactive Handbook</strong>
-                </Link>{' '}
-                — Play with live Flexbox toggles, photo grids, like counters,
-                and comments right in your browser.
-              </li>
-              <li>
-                <Link href="/part-2" className="accent">
-                  <strong>Already built a basic site? Go to Part 2</strong>
-                </Link>{' '}
-                — Break all the rules with runaway buttons, gravity text, and
-                chaotic scroll.
-              </li>
-            </ul>
+                  {post.liked ? 'liked!' : 'like'} ({post.likes})
+                </button>
+              </div>
+            ))}
           </section>
 
           <hr />
 
-          <section id="pdf-guide">
-            <h2>2. The 8-Page Starter PDF</h2>
+          <section id="gallery">
+            <h2>Simple 3-Column Photo Grid</h2>
             <p>
-              I put together a short visual handbook showing the 2-minute setup,
-              the only 7 HTML tags you actually need, and how to style a post
-              card.
+              Built using <code>display: grid</code> and{' '}
+              <code>grid-template-columns: repeat(3, 1fr)</code> from Tutorial 2:
             </p>
+            <div className="simple-photo-grid">
+              <img src="/assets/cursed-cat.jpg" alt="Cursed cat" />
+              <img src="/about-bg.jpg" alt="Notebook paper sketch" />
+              <img src="/generated.png" alt="Hack Club sketch" />
+            </div>
+          </section>
+
+          <hr />
+
+          <section id="files">
+            <h2>The 3 Files Behind This Demo</h2>
             <p>
+              Every Part 1 project only needs three files in a folder on your
+              desktop, then you drag that folder to{' '}
               <a
-                href="/part-1-guide.pdf"
+                href="https://app.netlify.com/drop"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-link"
               >
-                Download or View the PDF (8 pages)
+                app.netlify.com/drop
               </a>
+              .
             </p>
-
-            <p className="muted">What&apos;s inside:</p>
-            <ol>
-              <li>What are HTML, CSS, and JS?</li>
-              <li>2-minute setup with VS Code</li>
-              <li>The only 7 HTML tags you need</li>
-              <li>Adding CSS and classes</li>
-              <li>Box Model: Polaroid &amp; bubble wrap</li>
-              <li>Your Part 1 mini-project code</li>
-              <li>Troubleshooting &amp; quick fixes</li>
-            </ol>
+            <pre>{`my-part-1-site/
+├── index.html   (headings, feed posts, buttons)
+├── style.css    (colors, spacing, 3-column grid)
+└── script.js    (like counter + posting new text)`}</pre>
           </section>
 
           <hr />
-
-          <section id="basics">
-            <h2>3. Every website is just 3 text files</h2>
-            <p>
-              Instagram, Discord, or your personal blog—every site starts with
-              these three files in a folder:
-            </p>
-
-            <h3>index.html (the stuff on the page)</h3>
-            <p>
-              Text, photos, links, and buttons. Without CSS, it looks like a
-              plain black-and-white document.
-            </p>
-            <pre>{`<h1>My Title</h1>
-<p>Hello world!</p>
-<button>Click me</button>`}</pre>
-
-            <h3>style.css (the colors &amp; layout)</h3>
-            <p>
-              Background colors, fonts, margins, and borders.
-            </p>
-            <pre>{`body {
-  background: #fbf8f1;
-  font-family: sans-serif;
-}
-button {
-  background: #ec3750;
-  color: white;
-}`}</pre>
-
-            <h3>script.js (making things react)</h3>
-            <p>
-              Like counters, dark mode toggles, popups, and button clicks.
-            </p>
-            <pre>{`let count = 0;
-btn.onclick = () => {
-  count += 1;
-  btn.textContent = count;
-};`}</pre>
-          </section>
-
-          <hr />
-
-          <section id="ideas">
-            <h2>4. Ideas for what to build</h2>
-            <p>Make something weird, fun, or personal to you:</p>
-            <ul>
-              <li>
-                <strong>A fan shrine:</strong> Dedicated to your favorite band,
-                anime character, game, or pet with photos, quotes, and songs.
-              </li>
-              <li>
-                <strong>A fake social feed:</strong> A mini Instagram or Twitter
-                parody with silly posts, fake usernames, and a working like
-                button.
-              </li>
-              <li>
-                <strong>A ramen / snack reviewer:</strong> Rate instant noodles
-                or snacks with a simple counter and pros/cons lists.
-              </li>
-              <li>
-                <strong>A 90s personal homepage:</strong> Your own corner of the
-                internet with your projects, favorite links, drawings, and an
-                about me section.
-              </li>
-            </ul>
-          </section>
-
-          <hr />
-
-          <section id="steps">
-            <h2>5. How to ship your site</h2>
-            <ol>
-              <li>
-                <strong>Make a folder on your desktop.</strong> Name it{' '}
-                <code>my-social</code> (no spaces). Inside, create{' '}
-                <code>index.html</code> and <code>style.css</code>, and open the
-                folder in VS Code.
-              </li>
-              <li>
-                <strong>Write your HTML.</strong> Add headings, paragraphs, and
-                buttons. Double-click <code>index.html</code> to open it in
-                Chrome or Safari.
-              </li>
-              <li>
-                <strong>Link your CSS.</strong> Inside <code>&lt;head&gt;</code>
-                , add{' '}
-                <code>
-                  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
-                </code>
-                . Mess around with colors, fonts, and borders.
-              </li>
-              <li>
-                <strong>Publish on Netlify Drop.</strong> Drag your folder onto{' '}
-                <a
-                  href="https://app.netlify.com/drop"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  app.netlify.com/drop
-                </a>{' '}
-                to get a live URL in 10 seconds. Once it is online, you are ready
-                for Part 2.
-              </li>
-            </ol>
-          </section>
-
-          <hr />
-
 
           <section>
-            <h2>Finished your basic site?</h2>
+            <h2>Ready for Part 2?</h2>
             <p>
-              Now break all the rules. Add runaway buttons, letters that fall
-              with gravity, and wobbly layouts in Part 2.
+              Once your basic site works, keep the same layout and add cursed
+              features—runaway buttons, falling text, and upside-down screens.
             </p>
             <p className="actions">
               <Link href="/part-2" className="btn-link">
-                Go to Part 2: Cursed Socials
+                See Part 2: Cursed Socials -&gt;
               </Link>{' '}
-              <Link href="/guide">See live cursed demos</Link>
+              <Link href="/">Back to Main Handbook</Link>
             </p>
           </section>
         </main>
@@ -305,28 +224,13 @@ btn.onclick = () => {
 
         <footer className="footer">
           <p>
-            <strong>Cursed Socials</strong> — a Hack Club YSWS by Priyanshu
-            Singh
+            <strong>Cursed Socials (Part 1 Demo)</strong> — a Hack Club YSWS by
+            Priyanshu Singh
           </p>
           <p>
-            <a
-              href="https://hackclub.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              hackclub.com
-            </a>{' '}
-            ·{' '}
-            <a
-              href="https://hackclub.enterprise.slack.com/archives/C0CDPQX3YT0"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              #cursed-socials slack
-            </a>{' '}
-            · <Link href="/">handbook</Link> ·{' '}
-            <Link href="/guide">cursed demos</Link> ·{' '}
-            <Link href="/part-2">part 2</Link>
+            <Link href="/">main handbook</Link> ·{' '}
+            <Link href="/part-2">part 2 (cursed)</Link> ·{' '}
+            <Link href="/guide">cursed tricks guide</Link>
           </p>
         </footer>
       </div>

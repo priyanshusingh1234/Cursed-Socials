@@ -15,6 +15,9 @@ const samplePhotos = [
 
 export default function HandbookMainPage() {
   const [light, setLight] = useState(true);
+  const [cursedMode, setCursedMode] = useState(false);
+  const [flipped, setFlipped] = useState(false);
+  const [runawayOffset, setRunawayOffset] = useState({ x: 0, y: 0 });
   const [activePart, setActivePart] = useState('all');
 
   const [boxPadding, setBoxPadding] = useState(16);
@@ -52,6 +55,24 @@ export default function HandbookMainPage() {
     };
   }, [light]);
 
+  useEffect(() => {
+    function onKeyDown(e) {
+      const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.key === 'r' || e.key === 'R') {
+        setFlipped(prev => !prev);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  function dodgeCursor() {
+    const nextX = Math.floor(Math.random() * 140) - 70;
+    const nextY = Math.floor(Math.random() * 50) - 25;
+    setRunawayOffset({ x: nextX, y: nextY });
+  }
+
   function handleLikeClick() {
     const next = likeCount + 1;
     setLikeCount(next);
@@ -80,7 +101,7 @@ export default function HandbookMainPage() {
   }
 
   return (
-    <div className={`site ${light ? 'light' : 'dark'}`}>
+    <div className={`site ${light ? 'light' : 'dark'} ${cursedMode ? 'cursed-wobble' : ''} ${flipped ? 'page-flipped' : ''}`}>
       <div className="wrap">
         <header className="header">
           <div className="topbar">
@@ -94,45 +115,124 @@ export default function HandbookMainPage() {
                 <img src="/assets/hackclub-icon.svg" alt="Hack Club" />
                 Hack Club
               </a>
-              <span className="muted"> — 3-part handbook</span>
+              <span className="muted"> — club ysws · handbook &amp; program guide</span>
             </div>
 
+            <div className="topbar-actions">
+              <button
+                type="button"
+                className={cursedMode ? 'btn-red' : ''}
+                onClick={() => setCursedMode(prev => !prev)}
+              >
+                {cursedMode ? 'cursed mode: on' : 'cursed mode: off'}
+              </button>
+              <button
+                type="button"
+                className={flipped ? 'btn-red' : ''}
+                onClick={() => setFlipped(prev => !prev)}
+                title="Or press R on your keyboard"
+              >
+                {flipped ? 'unflip (R)' : 'press R'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setLight(prev => !prev)}
+              >
+                {light ? 'dark mode' : 'light mode'}
+              </button>
+            </div>
+          </div>
+
+          <h1>CURSED SOCIALS</h1>
+          <p>
+            <strong>Build a normal website first, then ruin it on purpose.</strong>{' '}
+            Cursed Socials is a two-part Hack Club program where you learn real
+            HTML, CSS, and JavaScript by building a social feed—and then adding
+            deliberately cursed features like runaway buttons, falling text, and
+            upside-down screens.
+          </p>
+
+          <blockquote className="goal">
+            <strong>THE PROGRAM:</strong>{' '}
+            <strong>Part 1</strong> — build a clean, working basic website.{' '}
+            <strong>Part 2</strong> — add cursed features to that same site.
+            Publish it on the Hack Club platform and your club earns{' '}
+            <strong>15 to 50 coins</strong>.
+          </blockquote>
+
+          <div className="hero-cta-row">
+            <Link href="/intro" className="btn-link">
+              Part 1 Demo (Basic Site) -&gt;
+            </Link>
+            <Link href="/part-2" className="btn-link btn-link-outline">
+              Part 2 Demo (Cursed Site) -&gt;
+            </Link>
             <button
               type="button"
-              onClick={() => setLight(prev => !prev)}
+              onMouseEnter={dodgeCursor}
+              onClick={dodgeCursor}
+              style={{
+                transform: `translate(${runawayOffset.x}px, ${runawayOffset.y}px)`,
+                transition: 'transform 0.12s ease'
+              }}
             >
-              {light ? 'dark mode' : 'light mode'}
+              skip to free coins
             </button>
           </div>
 
-          <h1>THE 3-PART HANDBOOK</h1>
-          <p>
-            <strong>Interactive demos &amp; cheat sheets:</strong> Everything
-            from the three Cursed Socials beginner PDFs, with live code examples
-            you can poke and test right in your browser.
-          </p>
-
           <nav className="nav">
-            <Link href="/intro" className="accent">
-              part 1: basics
-            </Link>{' '}
-            · <a href="#pdfs">the 3 pdfs</a> ·{' '}
+            <a href="#how-it-works">how it works</a> ·{' '}
+            <a href="#pdfs">starter pdfs</a> ·{' '}
             <a href="#part1">part 1: html &amp; css</a> ·{' '}
             <a href="#part2">part 2: flexbox &amp; grid</a> ·{' '}
             <a href="#part3">part 3: javascript</a> ·{' '}
+            <Link href="/intro">part 1 demo</Link> ·{' '}
             <Link href="/part-2" className="accent">
-              part 2: cursed socials
-            </Link>
+              part 2 cursed demo
+            </Link> ·{' '}
+            <Link href="/guide">cursed tricks guide</Link>
           </nav>
         </header>
 
         <hr />
 
         <main>
-          <section id="pdfs">
-            <h2>The 3 Guide PDFs</h2>
+          <section id="how-it-works">
+            <h2>How the Two Parts Work</h2>
             <p>
-              Download or read the illustrated PDF handbooks directly:
+              You do not need React, frameworks, or prior coding experience.
+              Follow the tutorials below, build your Part 1 site, then upgrade
+              it for Part 2:
+            </p>
+            <ol>
+              <li>
+                <strong>Part 1 (Basic Website):</strong> Make a working HTML,
+                CSS, and basic JS site (like a mini social feed, fan shrine, or
+                personal homepage).{' '}
+                <Link href="/intro">See the Part 1 Demo Site -&gt;</Link>
+              </li>
+              <li>
+                <strong>Part 2 (Make It Cursed):</strong> Keep your Part 1
+                layout, but add at least one intentional cursed mechanic—buttons
+                that dodge the mouse, gravity that drops your text, or pressing{' '}
+                <code>R</code> to flip the screen.{' '}
+                <Link href="/part-2">See the Part 2 Cursed Site -&gt;</Link>
+              </li>
+              <li>
+                <strong>Ship &amp; Earn Coins:</strong> Host your files on
+                Netlify Drop or GitHub Pages, submit your link on the club
+                platform, and earn <strong>15–50 coins</strong> for your club.
+              </li>
+            </ol>
+          </section>
+
+          <hr />
+
+          <section id="pdfs">
+            <h2>Step 1: Grab the 3 Beginner PDFs</h2>
+            <p>
+              Read through the illustrated PDF guides or test the live interactive
+              examples right below them:
             </p>
             <ul>
               <li>
@@ -170,7 +270,7 @@ export default function HandbookMainPage() {
             </ul>
 
             <div className="btn-group">
-              <span className="muted">Filter demos:</span>
+              <span className="muted">Filter live demos:</span>
               <button
                 type="button"
                 className={activePart === 'all' ? 'btn-red' : ''}
@@ -206,7 +306,7 @@ export default function HandbookMainPage() {
 
           {(activePart === 'all' || activePart === 'part1') && (
             <section id="part1">
-              <h2>Part 1: HTML &amp; CSS Basics</h2>
+              <h2>Tutorial 1: HTML &amp; CSS Basics</h2>
               <h3>Demo 1: The Box Model Visualizer</h3>
               <p>
                 From page 5: In CSS, every single element is a box. Content is
@@ -290,7 +390,7 @@ export default function HandbookMainPage() {
 
           {(activePart === 'all' || activePart === 'part2') && (
             <section id="part2">
-              <h2>Part 2: Flexbox &amp; CSS Grid</h2>
+              <h2>Tutorial 2: Flexbox &amp; CSS Grid</h2>
               <h3>Demo 2: Flexbox Side-by-Side</h3>
               <p>
                 Browsers naturally stack elements like pancakes. Toggle{' '}
@@ -451,7 +551,7 @@ export default function HandbookMainPage() {
 
           {(activePart === 'all' || activePart === 'part3') && (
             <section id="part3">
-              <h2>Part 3: JavaScript &amp; Shipping</h2>
+              <h2>Tutorial 3: JavaScript &amp; Shipping</h2>
               <h3>Demo 4: Like Counter (with spam alert)</h3>
               <p>
                 A simple click event listener that updates text on the screen.
@@ -600,16 +700,21 @@ postBtn.addEventListener("click", function () {
           <hr />
 
           <section>
-            <h2>Ready for Part 2?</h2>
+            <h2>See the Live Examples (Part 1 -&gt; Part 2)</h2>
             <p>
-              Once your site works, jump into Part 2: runaway buttons, gravity
-              text, and chaotic layouts.
+              Finished the tutorials? Check out the clean{' '}
+              <strong>Part 1 Demo Site</strong> to see what your starter project
+              looks like, then open <strong>Part 2</strong> to see how cursed
+              features transform it.
             </p>
             <p className="actions">
-              <Link href="/part-2" className="btn-link">
-                Go to Part 2: Cursed Socials
+              <Link href="/intro" className="btn-link">
+                Open Part 1 Demo Site -&gt;
               </Link>{' '}
-              <Link href="/intro">Go to Part 1 Guide</Link>
+              <Link href="/part-2" className="btn-link">
+                Open Part 2: Cursed Socials -&gt;
+              </Link>{' '}
+              <Link href="/guide">Cursed Tricks Guide -&gt;</Link>
             </p>
           </section>
         </main>
@@ -618,8 +723,8 @@ postBtn.addEventListener("click", function () {
 
         <footer className="footer">
           <p>
-            <strong>Cursed Socials Starter Handbook</strong> — a Hack Club YSWS
-            by Priyanshu Singh
+            <strong>Cursed Socials</strong> — a Hack Club YSWS by Priyanshu
+            Singh
           </p>
           <p>
             <a
@@ -637,9 +742,9 @@ postBtn.addEventListener("click", function () {
             >
               #cursed-socials slack
             </a>{' '}
-            · <Link href="/intro">part 1 guide</Link> ·{' '}
-            <Link href="/guide">cursed demos</Link> ·{' '}
-            <Link href="/part-2">part 2</Link>
+            · <Link href="/intro">part 1 demo</Link> ·{' '}
+            <Link href="/part-2">part 2 cursed</Link> ·{' '}
+            <Link href="/guide">cursed tricks guide</Link>
           </p>
         </footer>
       </div>

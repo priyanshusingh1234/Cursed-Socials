@@ -42,6 +42,56 @@
   font-size: 14px;
 }
 
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.goal {
+  margin: 18px 0;
+  padding: 12px 16px;
+  border-left: 4px solid #ec3750;
+  background: var(--box);
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0 12px;
+}
+
+.btn-link-outline {
+  background: transparent;
+  color: inherit;
+  border: 2px solid #ec3750;
+}
+
+.btn-link-outline:hover {
+  background: #ec3750;
+  color: #ffffff;
+}
+
+.site.page-flipped {
+  transform: rotate(180deg);
+}
+
+.site.cursed-wobble h1,
+.site.cursed-wobble h2,
+.site.cursed-wobble h3 {
+  display: inline-block;
+  transform: rotate(-1.2deg);
+}
+
+.site.cursed-wobble pre,
+.site.cursed-wobble .box-preview,
+.site.cursed-wobble .flex-stage {
+  transform: rotate(0.6deg);
+}
+
 .hc-link {
   display: inline-flex;
   align-items: center;
