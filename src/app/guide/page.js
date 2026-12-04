@@ -16,7 +16,8 @@ export default function GuidePage() {
     <div className="guide-page-container">
       <SpiderHang />
       <div className="topbar">
-        <Link href="/">← back to Cursed Socials</Link>
+        <Link href="/">← Main Handbook</Link>
+        <Link href="/part-2">Part 2: Cursed Socials →</Link>
         <a
           href="/cursed-lesson-1-gravity-text.pdf"
           target="_blank"
@@ -581,7 +582,7 @@ btn.addEventListener('click', () => {
                 add your cursed feature.<br />
                 submit and claim your grant!
               </div>
-              <Link href="/" className="cta-btn" style={{ marginTop: '5%', display: 'inline-block' }}>view the live site →</Link>
+              <Link href="/part-2" className="cta-btn" style={{ marginTop: '5%', display: 'inline-block' }}>view the live site →</Link>
             </div>
           </div>
         </div>

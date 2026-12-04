@@ -65,12 +65,12 @@ export default function IntroPage() {
 
           <nav className="nav">
             <a href="#demo">preview</a> ·{' '}
-            <Link href="/handbook">handbook</Link> ·{' '}
+            <Link href="/">handbook (main)</Link> ·{' '}
             <a href="#pdf-guide">starter pdf</a> ·{' '}
             <a href="#basics">the 3 files</a> ·{' '}
             <a href="#ideas">ideas</a> ·{' '}
             <a href="#steps">how to ship</a> ·{' '}
-            <Link href="/" className="accent">
+            <Link href="/part-2" className="accent">
               part 2: cursed socials
             </Link>
           </nav>
@@ -127,14 +127,14 @@ export default function IntroPage() {
                 with bubble wrap, and quick fixes.
               </li>
               <li>
-                <Link href="/handbook">
+                <Link href="/">
                   <strong>3-Part Interactive Handbook</strong>
                 </Link>{' '}
                 — Play with live Flexbox toggles, photo grids, like counters,
                 and comments right in your browser.
               </li>
               <li>
-                <Link href="/" className="accent">
+                <Link href="/part-2" className="accent">
                   <strong>Already built a basic site? Go to Part 2</strong>
                 </Link>{' '}
                 — Break all the rules with runaway buttons, gravity text, and
@@ -293,7 +293,7 @@ btn.onclick = () => {
               with gravity, and wobbly layouts in Part 2.
             </p>
             <p className="actions">
-              <Link href="/" className="btn-link">
+              <Link href="/part-2" className="btn-link">
                 Go to Part 2: Cursed Socials
               </Link>{' '}
               <Link href="/guide">See live cursed demos</Link>
@@ -324,9 +324,9 @@ btn.onclick = () => {
             >
               #cursed-socials slack
             </a>{' '}
-            · <Link href="/handbook">handbook</Link> ·{' '}
+            · <Link href="/">handbook</Link> ·{' '}
             <Link href="/guide">cursed demos</Link> ·{' '}
-            <Link href="/">part 2</Link>
+            <Link href="/part-2">part 2</Link>
           </p>
         </footer>
       </div>

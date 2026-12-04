@@ -18,7 +18,7 @@ export default function SiteFooter({ isGuide = false }) {
 
         <nav className="foot-links-row" aria-label="Program links">
           {isGuide ? (
-            <Link href="/" className="foot-link-thing">← back to site</Link>
+            <Link href="/part-2" className="foot-link-thing">← back to site</Link>
           ) : (
             <Link href="/guide" className="foot-link-thing">detailed guide</Link>
           )}
