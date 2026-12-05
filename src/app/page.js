@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './handbook.css';
 
 const samplePhotos = [
@@ -18,6 +18,8 @@ export default function HandbookMainPage() {
   const [cursedMode, setCursedMode] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [runawayOffset, setRunawayOffset] = useState({ x: 0, y: 0 });
+  const runawayBtnRef = useRef(null);
+  const runawayOffsetRef = useRef({ x: 0, y: 0 });
   const [activePart, setActivePart] = useState('all');
 
   const [boxPadding, setBoxPadding] = useState(16);
@@ -67,10 +69,54 @@ export default function HandbookMainPage() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    function moveAwayFromMouse(clientX, clientY) {
+      const el = runawayBtnRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = cx - clientX;
+      const dy = cy - clientY;
+      const dist = Math.hypot(dx, dy);
+      const triggerRadius = 115;
+
+      if (dist < triggerRadius) {
+        const angle = dist > 0.5 ? Math.atan2(dy, dx) : Math.random() * Math.PI * 2;
+        const jump = 110;
+        let nextX = runawayOffsetRef.current.x + Math.cos(angle) * jump;
+        let nextY = runawayOffsetRef.current.y + Math.sin(angle) * jump;
+
+        const maxX = Math.min(220, Math.max(90, window.innerWidth * 0.25));
+        const maxY = 110;
+
+        if (Math.abs(nextX) > maxX) {
+          nextX = nextX > 0 ? -maxX * 0.7 : maxX * 0.7;
+        }
+        if (Math.abs(nextY) > maxY) {
+          nextY = nextY > 0 ? -maxY * 0.7 : maxY * 0.7;
+        }
+
+        const updated = { x: Math.round(nextX), y: Math.round(nextY) };
+        runawayOffsetRef.current = updated;
+        setRunawayOffset(updated);
+      }
+    }
+
+    function onMouseMove(e) {
+      moveAwayFromMouse(e.clientX, e.clientY);
+    }
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMouseMove);
+  }, []);
+
   function dodgeCursor() {
-    const nextX = Math.floor(Math.random() * 140) - 70;
-    const nextY = Math.floor(Math.random() * 50) - 25;
-    setRunawayOffset({ x: nextX, y: nextY });
+    const nextX = runawayOffsetRef.current.x >= 0 ? -150 : 150;
+    const nextY = runawayOffsetRef.current.y >= 0 ? -75 : 75;
+    const updated = { x: nextX, y: nextY };
+    runawayOffsetRef.current = updated;
+    setRunawayOffset(updated);
   }
 
   function handleLikeClick() {
@@ -168,12 +214,15 @@ export default function HandbookMainPage() {
               Part 2 Demo (Cursed Site) -&gt;
             </Link>
             <button
+              ref={runawayBtnRef}
               type="button"
+              tabIndex={-1}
               onMouseEnter={dodgeCursor}
+              onPointerDown={dodgeCursor}
               onClick={dodgeCursor}
               style={{
                 transform: `translate(${runawayOffset.x}px, ${runawayOffset.y}px)`,
-                transition: 'transform 0.12s ease'
+                transition: 'transform 0.06s ease-out'
               }}
             >
               skip to free coins
