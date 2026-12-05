@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect, useRef } from 'react';
+import CursedMascot from '../components/CursedMascot';
 import './handbook.css';
 
 const samplePhotos = [
@@ -18,8 +19,10 @@ export default function HandbookMainPage() {
   const [cursedMode, setCursedMode] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [runawayOffset, setRunawayOffset] = useState({ x: 0, y: 0 });
+  const [chaseCount, setChaseCount] = useState(0);
   const runawayBtnRef = useRef(null);
   const runawayOffsetRef = useRef({ x: 0, y: 0 });
+  const lastChaseRef = useRef(0);
   const [activePart, setActivePart] = useState('all');
 
   const [boxPadding, setBoxPadding] = useState(16);
@@ -100,6 +103,11 @@ export default function HandbookMainPage() {
         const updated = { x: Math.round(nextX), y: Math.round(nextY) };
         runawayOffsetRef.current = updated;
         setRunawayOffset(updated);
+        const now = Date.now();
+        if (now - lastChaseRef.current > 450) {
+          lastChaseRef.current = now;
+          setChaseCount(c => c + 1);
+        }
       }
     }
 
@@ -117,6 +125,7 @@ export default function HandbookMainPage() {
     const updated = { x: nextX, y: nextY };
     runawayOffsetRef.current = updated;
     setRunawayOffset(updated);
+    setChaseCount(c => c + 1);
   }
 
   function handleLikeClick() {
@@ -797,6 +806,14 @@ postBtn.addEventListener("click", function () {
           </p>
         </footer>
       </div>
+
+      <CursedMascot
+        chaseCount={chaseCount}
+        flipped={flipped}
+        cursedMode={cursedMode}
+        likeCount={likeCount}
+        commentCount={comments.length}
+      />
     </div>
   );
 }
